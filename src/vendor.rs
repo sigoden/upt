@@ -22,15 +22,16 @@ os_vendors!(
   "lxle" => "apt";
   "sparky" => "apt";
   // dnf
-  "fedora" => "dnf", "yum";
-  "redhat" => "dnf", "yum";
-  "rhel" => "dnf", "yum";
+  // dnf5 is default in Fedora 41+, fallback to dnf/yum
+  "fedora" => "dnf5", "dnf", "yum";
+  "redhat" => "dnf5", "dnf", "yum";
+  "rhel" => "dnf5", "dnf", "yum";
   "amzn" => "dnf", "yum";
-  "ol" => "dnf", "yum";
-  "almalinux" => "dnf", "yum";
-  "rocky" => "dnf", "yum";
+  "ol" => "dnf5", "dnf", "yum";
+  "almalinux" => "dnf5", "dnf", "yum";
+  "rocky" => "dnf5", "dnf", "yum";
   "oubes" => "dnf", "yum";
-  "centos" => "dnf", "yum";
+  "centos" => "dnf5", "dnf", "yum";
   "qubes" => "dnf", "yum";
   "eurolinux" => "dnf", "yum";
   // pacman
@@ -160,6 +161,18 @@ vendors![
         update_index: "dnf check-update",
         upgrade_all: "dnf update",
         list_installed: "dnf list --installed",
+    },
+    {
+        name: "dnf5",
+        confirm: "-y/--assumeyes",
+        install: "dnf5 install $",
+        remove: "dnf5 remove $",
+        upgrade: "dnf5 upgrade $",
+        search: "dnf5 search $",
+        info: "dnf5 info $",
+        update_index: "dnf5 check-update",
+        upgrade_all: "dnf5 upgrade",
+        list_installed: "dnf5 list --installed",
     },
     {
         name: "emerge",
